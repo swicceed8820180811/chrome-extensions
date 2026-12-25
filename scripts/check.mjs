@@ -58,9 +58,9 @@ function checkExtension({ file, ext }) {
   checkText(ext, where);
   checkDates(ext.policy, `${where} policy`);
   if (ext.terms) checkDates(ext.terms, `${where} terms`);
-  // 送信先のホストは、権限の欄にも書かれているはず
+  // 送信先のホストは、権限の欄にも書かれているはず（利用者が決める送信先は日英の文で書き、対象外）
   for (const d of ext.dataSent ?? [])
-    if (!(ext.permissions ?? []).some((p) => p.name.startsWith(`${d.destination}/`)))
+    if (typeof d.destination === 'string' && !(ext.permissions ?? []).some((p) => p.name.startsWith(`${d.destination}/`)))
       add(where, `送信先 ${d.destination} が permissions にありません`);
 }
 

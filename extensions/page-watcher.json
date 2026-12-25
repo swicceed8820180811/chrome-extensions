@@ -1,0 +1,164 @@
+{
+  "slug": "page-watcher",
+  "hidden": false,
+  "beta": true,
+  "storeUrl": "",
+  "name": {
+    "ja": "ページ更新ウォッチャー",
+    "en": "Page Change Watcher"
+  },
+  "tagline": {
+    "ja": "選んだ Web ページの一部を定期的に確かめ、変わったら通知する Chrome 拡張機能です。",
+    "en": "A Chrome extension that checks the part of a web page you pick and notifies you when it changes."
+  },
+  "features": [
+    {
+      "ja": "見たい部分をクリックで選ぶだけで、監視を始められます。",
+      "en": "Click the part of a page you care about to start watching it."
+    },
+    {
+      "ja": "内容が変わったとき、指定の言葉が出たときや消えたとき、数値が指定より上がったときや下がったときに通知します。",
+      "en": "Get notified when the content changes, when a word appears or disappears, or when a number goes above or below a value you set."
+    },
+    {
+      "ja": "監視ごとに直近 20 件の履歴を確かめられます。",
+      "en": "See the last 20 history entries for each monitor."
+    }
+  ],
+  "requirements": [
+    {
+      "ja": "Chrome 116 以降。",
+      "en": "Chrome 116 or later."
+    },
+    {
+      "ja": "監視するサイトへのアクセス許可。監視を追加するときに、そのサイトの分だけ確認します。",
+      "en": "Permission to access the sites you watch. You are asked only for that site when you add a monitor."
+    }
+  ],
+  "notices": [
+    {
+      "ja": "自動購入や自動申し込みの機能はありません。変化を通知するだけです。",
+      "en": "It does not buy or apply for anything automatically. It only notifies you of changes."
+    },
+    {
+      "ja": "自動アクセスを利用規約で禁止しているサイトでは使わないでください。",
+      "en": "Do not use it on sites whose terms prohibit automated access."
+    },
+    {
+      "ja": "確認は、パソコンと Chrome が起動しているあいだだけ行います。JavaScript で内容を表示するページは監視できません。",
+      "en": "Checks run only while your computer and Chrome are running. Pages that render their content with JavaScript cannot be watched."
+    }
+  ],
+  "dataSent": [
+    {
+      "what": {
+        "ja": "ページを取得するための通信（GET）。ブラウザに保存されているそのサイトの Cookie が、通常のページ表示と同じように付くことがあります。",
+        "en": "A request (GET) to fetch the page. Your browser may attach that site's cookies, just as it does when you open the page."
+      },
+      "destination": {
+        "ja": "あなたが監視に登録したページの URL",
+        "en": "The URLs of the pages you registered"
+      },
+      "purpose": {
+        "ja": "登録時と定期的な確認のときに、選んだ部分が変わったかを調べるため",
+        "en": "To check, when you add a monitor and at each interval, whether the part you picked has changed"
+      }
+    }
+  ],
+  "notSent": [
+    {
+      "ja": "監視の設定と履歴",
+      "en": "Your monitor settings and history"
+    },
+    {
+      "ja": "取得したページの内容（ブラウザの外へは送りません）",
+      "en": "The content of fetched pages (it never leaves your browser)"
+    }
+  ],
+  "noDeveloperServer": true,
+  "dataStored": [
+    {
+      "ja": "監視の設定（名前、ページの URL、選んだ部分の位置、通知の条件、確認の間隔、通知のオン・オフ、状態、確認した時刻）",
+      "en": "Monitor settings (name, page URL, location of the picked part, notification condition, check interval, notifications on/off, status and check times)"
+    },
+    {
+      "ja": "選んだ部分のテキスト（監視ごとに最大 10,000 文字）と履歴（監視ごとに直近 20 件）。ページの全文やスクリーンショットは保存しません。",
+      "en": "The text of the picked part (up to 10,000 characters per monitor) and its history (the last 20 entries per monitor). Full pages and screenshots are not stored."
+    },
+    {
+      "ja": "設定（おやすみ時間、表示言語）",
+      "en": "Settings (quiet hours and display language)"
+    },
+    {
+      "ja": "一時的な情報（追加の途中の監視、選択中のタブ、サイトごとの最後の取得時刻）。ブラウザを閉じると消えます。",
+      "en": "Temporary data (a monitor being added, the tab where you are picking, and the last fetch time per site). It is cleared when you close the browser."
+    }
+  ],
+  "dataDeletion": {
+    "ja": "監視を削除すると、その監視の設定と履歴が消えます。そのサイトの監視がなくなると、サイトへのアクセス許可も外します。",
+    "en": "Deleting a monitor deletes its settings and history. When no monitors remain for a site, the extension also gives up its access to that site."
+  },
+  "permissions": [
+    {
+      "name": "storage",
+      "why": {
+        "ja": "上記の情報をブラウザ内に保存するため",
+        "en": "To store the information above in your browser"
+      }
+    },
+    {
+      "name": "unlimitedStorage",
+      "why": {
+        "ja": "監視が多いときも、テキストと履歴を容量の上限で失敗せずに保存するため",
+        "en": "To keep saving text and history when you have many monitors"
+      }
+    },
+    {
+      "name": "alarms",
+      "why": {
+        "ja": "確認の時刻になった監視を、定期的に調べるため",
+        "en": "To run checks when they are due"
+      }
+    },
+    {
+      "name": "notifications",
+      "why": {
+        "ja": "変化や、監視の一時停止を知らせるため",
+        "en": "To notify you of changes and paused monitors"
+      }
+    },
+    {
+      "name": "activeTab",
+      "why": {
+        "ja": "アイコンを押したタブの URL を読み、監視できるページか確かめるため",
+        "en": "To read the URL of the tab where you click the icon and check that it can be watched"
+      }
+    },
+    {
+      "name": "scripting",
+      "why": {
+        "ja": "監視する部分を選ぶ画面を、操作したときだけページに表示するため",
+        "en": "To show the picker on the page, only when you ask for it"
+      }
+    },
+    {
+      "name": "offscreen",
+      "why": {
+        "ja": "取得したページの HTML をブラウザ内で解析するため",
+        "en": "To parse fetched HTML inside the browser"
+      }
+    },
+    {
+      "name": "https://*/*, http://*/*（任意 / optional）",
+      "why": {
+        "ja": "監視を追加するとき、そのサイトだけ許可を求めるため。インストール時には求めません。",
+        "en": "To ask for access to a single site when you add a monitor. It is not requested at install time."
+      }
+    }
+  ],
+  "thirdParties": [],
+  "policy": {
+    "effective": "2026-12-26",
+    "updated": "2026-12-26"
+  }
+}

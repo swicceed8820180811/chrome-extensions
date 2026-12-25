@@ -7,7 +7,7 @@ const T = {
     sent: '外部に送る情報', cols: ['送る情報', '送信先', '目的'],
     noSent: 'この拡張機能は、外部のサーバーと通信しません。', only: '送信先は上の表のとおりで、これ以外の外部サーバーとは通信しません。',
     notSent: '送らない情報', noServer: '開発者はサーバーを運営しておらず、開発者に情報が送られることはありません。',
-    stored: 'ブラウザ内に保存する情報', storedLead: '次の情報を、お使いのブラウザ内（chrome.storage.local）に保存します。', noStored: 'この拡張機能は、情報を保存しません。',
+    stored: 'ブラウザ内に保存する情報', storedLead: '次の情報を、お使いのブラウザ内（Chrome の拡張機能用ストレージ）に保存します。', noStored: 'この拡張機能は、情報を保存しません。',
     deletion: '情報の削除', uninstall: '拡張機能を削除すると、ブラウザ内に保存した情報はすべて消えます。',
     perms: '使用する権限', permCols: ['権限', '理由'], third: '外部サービス',
     use: '情報の利用と提供',
@@ -21,7 +21,7 @@ const T = {
     sent: 'Information sent outside your browser', cols: ['Information', 'Sent to', 'Purpose'],
     noSent: 'This extension does not communicate with any external server.', only: 'The extension communicates with no external server other than those in the table above.',
     notSent: 'Information that is not sent', noServer: 'The developer runs no server, and nothing is sent to the developer.',
-    stored: 'Information stored in your browser', storedLead: 'The following is stored in your browser (chrome.storage.local).', noStored: 'This extension does not store any information.',
+    stored: 'Information stored in your browser', storedLead: 'The following is stored in your browser (in Chrome extension storage).', noStored: 'This extension does not store any information.',
     deletion: 'Deleting information', uninstall: 'Uninstalling the extension removes everything it stored in your browser.',
     perms: 'Permissions', permCols: ['Permission', 'Reason'], third: 'External services',
     use: 'Use and sharing',
@@ -45,7 +45,7 @@ export const privacy = (site, ext) =>
     body: (lang) => {
       const t = T[lang];
       const sent = ext.dataSent.length
-        ? `${table(t.cols, ext.dataSent.map((d) => [pick(d.what, lang), `<code>${esc(d.destination)}</code>`, pick(d.purpose, lang)]))}\n<p>${t.only}</p>`
+        ? `${table(t.cols, ext.dataSent.map((d) => [pick(d.what, lang), typeof d.destination === 'string' ? `<code>${esc(d.destination)}</code>` : pick(d.destination, lang), pick(d.purpose, lang)]))}\n<p>${t.only}</p>`
         : `<p>${t.noSent}</p>`;
       return joinBlocks([
         datesHtml(ext.policy, lang),

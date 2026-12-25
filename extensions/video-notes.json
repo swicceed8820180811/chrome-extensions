@@ -1,0 +1,100 @@
+{
+  "slug": "video-notes",
+  "hidden": false,
+  "beta": true,
+  "storeUrl": "",
+  "name": {
+    "ja": "動画メモ for YouTube",
+    "en": "Timestamp Notes for YouTube"
+  },
+  "tagline": {
+    "ja": "YouTube の動画に、再生位置付きのメモを付けられる Chrome 拡張機能です。",
+    "en": "A Chrome extension for taking timestamped notes on YouTube videos."
+  },
+  "features": [
+    {
+      "ja": "サイドパネルでメモを取ると、その場面の時刻が付きます。時刻を押すと、その場面に戻れます。",
+      "en": "Take notes in the side panel with the current time attached. Click a time to jump back to that moment."
+    },
+    {
+      "ja": "メモの検索と、タグでの整理ができます。",
+      "en": "Search your notes and organize videos with tags."
+    },
+    {
+      "ja": "Markdown でのコピーと保存、JSON での書き出しと読み込みができます。",
+      "en": "Copy or save as Markdown, and export or import as JSON."
+    }
+  ],
+  "requirements": [
+    {
+      "ja": "Chrome 116 以降。",
+      "en": "Chrome 116 or later."
+    }
+  ],
+  "notices": [
+    {
+      "ja": "個人が作成したもので、YouTube および Google が提供するものではありません。",
+      "en": "This is made by an individual developer and is not provided by YouTube or Google."
+    }
+  ],
+  "dataSent": [],
+  "notSent": [],
+  "noDeveloperServer": true,
+  "dataStored": [
+    {
+      "ja": "メモを取った動画の情報（動画 ID、タイトル、チャンネル名、長さ、付けたタグ、作成と更新の日時）。YouTube の動画ページから読み取ります。",
+      "en": "Details of videos you take notes on (video ID, title, channel name, length, your tags, and when they were created and updated). These are read from the YouTube video page."
+    },
+    {
+      "ja": "メモ（再生位置、本文、作成と更新の日時）",
+      "en": "Your notes (playback position, text, and when they were created and updated)"
+    },
+    {
+      "ja": "設定（入力中に動画を一時停止するか）",
+      "en": "Settings (whether to pause the video while typing)"
+    },
+    {
+      "ja": "ショートカットを押したときの動画 ID、再生位置、時刻（一時的な保存。サイドパネルが読み取るか、ブラウザを閉じると消えます）",
+      "en": "The video ID, playback position and time when you press the shortcut (temporary; cleared when the side panel reads it or you close the browser)"
+    }
+  ],
+  "dataDeletion": {
+    "ja": "メモは画面の「削除」で消せます。動画のメモがすべてなくなると、その動画の情報も消えます。",
+    "en": "You can delete notes with the \"Delete\" button. When a video has no notes left, its details are deleted too."
+  },
+  "permissions": [
+    {
+      "name": "storage",
+      "why": {
+        "ja": "上記の情報をブラウザ内に保存するため",
+        "en": "To store the information above in your browser"
+      }
+    },
+    {
+      "name": "unlimitedStorage",
+      "why": {
+        "ja": "メモが増えても、容量の上限で保存に失敗しないようにするため",
+        "en": "To keep saving as your notes grow"
+      }
+    },
+    {
+      "name": "sidePanel",
+      "why": {
+        "ja": "メモ欄をサイドパネルに表示するため",
+        "en": "To show your notes in the side panel"
+      }
+    },
+    {
+      "name": "https://www.youtube.com/*",
+      "why": {
+        "ja": "動画ページから動画 ID、再生位置、長さ、タイトル、チャンネル名を読み取り、メモの場面へ移動するため",
+        "en": "To read the video ID, playback position, length, title and channel name from the video page, and to jump to the moment of a note"
+      }
+    }
+  ],
+  "thirdParties": [],
+  "policy": {
+    "effective": "2026-12-26",
+    "updated": "2026-12-26"
+  }
+}
