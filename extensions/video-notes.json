@@ -4,8 +4,8 @@
   "beta": true,
   "storeUrl": "",
   "name": {
-    "ja": "動画メモ for YouTube",
-    "en": "Timestamp Notes for YouTube"
+    "ja": "動画タイムスタンプメモ",
+    "en": "Video Timestamp Notes"
   },
   "tagline": {
     "ja": "YouTube の動画に、再生位置付きのメモを付けられる Chrome 拡張機能です。",
