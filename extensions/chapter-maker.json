@@ -1,0 +1,68 @@
+{
+  "slug": "chapter-maker",
+  "hidden": false,
+  "beta": true,
+  "storeUrl": "",
+  "name": { "ja": "Chapter Maker: Video Timestamp Generator", "en": "Chapter Maker: Video Timestamp Generator" },
+  "tagline": {
+    "ja": "編集が終わった動画から、概要欄に貼れるチャプターを作る Chrome 拡張機能です。",
+    "en": "A Chrome extension that turns a finished video into ready-to-paste chapters."
+  },
+  "features": [
+    { "ja": "パソコン上の MP4 / WebM をブラウザ内で読み込み、AI がシーンの切り替わりを検出してタイトルを付けます（日本語・英語）。", "en": "Reads a local MP4 or WebM file in the browser, then AI detects scene changes and titles each chapter in English or Japanese." },
+    { "ja": "時刻の修正、タイトルの変更、行の追加と削除ができます。範囲外や重複した時刻はその行に表示します。", "en": "Edit times and titles, and add or delete rows. Out-of-range and duplicate times are flagged on the row." },
+    { "ja": "YouTube チャプター、SRT、CSV、JSON の形式でコピーまたはダウンロードできます。", "en": "Copy or download as YouTube chapters, SRT, CSV or JSON." }
+  ],
+  "requirements": [
+    { "ja": "ご自身の Anthropic API キー。API の利用料は Anthropic からあなたに請求されます。", "en": "Your own Anthropic API key. Anthropic bills API usage to your account." },
+    { "ja": "動画は 2 時間、2GB まで。", "en": "Videos up to 2 hours and 2 GB." }
+  ],
+  "notices": [
+    { "ja": "ベータ版のため、現在は解析できる本数に制限はありません。将来、利用回数の上限などを設ける場合があります。", "en": "During the beta there is no limit on how many videos you can analyze. Limits may be introduced in the future." }
+  ],
+  "dataSent": [
+    {
+      "what": { "ja": "動画から抽出した静止画（JPEG、最大 48 枚、長辺 768px）", "en": "Still frames extracted from the video (JPEG, up to 48, long edge 768px)" },
+      "destination": "https://api.anthropic.com",
+      "purpose": { "ja": "解析の実行時に、シーンの切り替わりを検出してタイトルを作るため", "en": "When you run an analysis, to detect scene changes and write titles" }
+    },
+    {
+      "what": { "ja": "各静止画の時刻、動画の長さ、出力言語", "en": "The time of each frame, the video length and the output language" },
+      "destination": "https://api.anthropic.com",
+      "purpose": { "ja": "解析の実行時に、チャプターの開始時刻を決め、選んだ言語でタイトルを作るため", "en": "When you run an analysis, to set chapter start times and write titles in the language you chose" }
+    },
+    {
+      "what": { "ja": "あなたの Anthropic API キー", "en": "Your Anthropic API key" },
+      "destination": "https://api.anthropic.com",
+      "purpose": { "ja": "解析の実行時の認証と、キーの登録時に有効かどうかを確かめるため（確認の通信に動画の情報は含みません）", "en": "To authenticate analyses, and to check that the key works when you register it (that check contains no video data)" }
+    }
+  ],
+  "notSent": [
+    { "ja": "動画ファイル本体", "en": "The video file itself" },
+    { "ja": "ファイル名とファイルの場所", "en": "File names and file paths" }
+  ],
+  "noDeveloperServer": true,
+  "dataStored": [
+    { "ja": "Anthropic API キー", "en": "Your Anthropic API key" },
+    { "ja": "データ送信への同意の記録（日時と、同意した説明の版）", "en": "Your consent to data transmission (when, and which version of the disclosure)" },
+    { "ja": "設定（投稿先と出力言語）", "en": "Settings (destination platform and output language)" },
+    { "ja": "直近 1 件の編集内容（動画のファイル名、長さ、投稿先、出力言語、チャプターの時刻とタイトル、保存日時）。動画本体は保存しません。", "en": "Your most recent edit only (video file name, length, platform, language, chapter times and titles, and when it was saved). The video itself is not stored." }
+  ],
+  "dataDeletion": {
+    "ja": "API キーの削除と同意の撤回は、拡張機能の設定からできます。",
+    "en": "You can delete the API key and withdraw consent in the extension's settings."
+  },
+  "permissions": [
+    { "name": "storage", "why": { "ja": "上記の情報をブラウザ内に保存するため", "en": "To store the information above in your browser" } },
+    { "name": "sidePanel", "why": { "ja": "操作画面をサイドパネルに表示するため", "en": "To show the extension in the side panel" } },
+    { "name": "https://api.anthropic.com/*", "why": { "ja": "あなたの API キーで AI 解析を呼び出すため", "en": "To call the AI analysis with your own API key" } }
+  ],
+  "thirdParties": [
+    {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/legal/privacy",
+      "note": { "ja": "送信された情報は、Anthropic のプライバシーポリシーに従って扱われます。", "en": "Information sent is handled under Anthropic's privacy policy." }
+    }
+  ],
+  "policy": { "effective": "2026-12-25", "updated": "2026-12-25" }
+}

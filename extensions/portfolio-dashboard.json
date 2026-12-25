@@ -1,0 +1,106 @@
+{
+  "slug": "portfolio-dashboard",
+  "hidden": false,
+  "beta": true,
+  "storeUrl": "",
+  "name": { "ja": "日本株ポートフォリオ ダッシュボード", "en": "Portfolio Dashboard: Japanese Stocks" },
+  "tagline": {
+    "ja": "日本株の保有資産をサイドパネルで一覧できる Chrome 拡張機能です。",
+    "en": "A Chrome extension that shows your Japanese stock holdings in a side panel."
+  },
+  "features": [
+    { "ja": "手入力した保有銘柄から、評価額、評価損益、構成比、資産推移を表示します。", "en": "Shows valuation, unrealized profit and loss, allocation and history from the holdings you enter by hand." },
+    { "ja": "証券口座にはログインせず、取引も行いません。", "en": "Does not log in to any brokerage account and does not trade." },
+    { "ja": "計算はブラウザ内で行います。保有株数や取得単価は外部に送りません。", "en": "Calculations run in your browser. Quantities and acquisition prices are never sent out." }
+  ],
+  "requirements": [
+    { "ja": "この拡張機能は、利用者が各自で J-Quants API を契約し、自分の API キーでデータを取得する方式です。J-Quants への登録と契約、API キーの発行が必要です。", "en": "Each user signs up for the J-Quants API on their own, and the extension fetches data with the user's own API key. You need your own J-Quants registration, contract and API key." }
+  ],
+  "notices": [
+    { "ja": "ベータ版のため、現在は保有銘柄を件数の上限なしで登録できます。", "en": "During the beta you can register any number of holdings." },
+    { "ja": "投資助言ではありません。株価は遅延や誤りを含むことがあります（J-Quants の無料プランのデータは約 12 週間遅れです）。", "en": "This is not investment advice. Prices may be delayed or contain errors (data on J-Quants' free plan is about 12 weeks old)." }
+  ],
+  "dataSent": [
+    {
+      "what": { "ja": "あなたの J-Quants API キー", "en": "Your J-Quants API key" },
+      "destination": "https://api.jquants.com",
+      "purpose": { "ja": "データ取得時の認証と、キーの登録時に有効かどうかを確かめるため", "en": "To authenticate data requests, and to check that the key works when you register it" }
+    },
+    {
+      "what": { "ja": "保有銘柄の銘柄コードと、株価を取得する期間", "en": "The stock codes of your holdings and the date range of prices to fetch" },
+      "destination": "https://api.jquants.com",
+      "purpose": { "ja": "株価を取得するため", "en": "To fetch stock prices" }
+    }
+  ],
+  "notSent": [
+    { "ja": "保有株数、取得単価、取得日", "en": "Quantities, acquisition prices and acquisition dates" },
+    { "ja": "評価額、評価損益、資産推移の記録", "en": "Valuations, unrealized profit and loss, and asset history" }
+  ],
+  "noDeveloperServer": true,
+  "dataStored": [
+    { "ja": "J-Quants API キー", "en": "Your J-Quants API key" },
+    { "ja": "保有銘柄（銘柄コード、銘柄名、保有株数、取得単価、取得日、登録と更新の日時）", "en": "Holdings (stock code, name, quantity, acquisition price, acquisition date, and when each was added and updated)" },
+    { "ja": "資産推移の記録（日ごとの評価額、取得額、評価損益の合計など）", "en": "Asset history (daily totals such as valuation, cost, and unrealized profit and loss)" },
+    { "ja": "J-Quants から取得した銘柄一覧と株価の一時保存", "en": "A temporary copy of the stock list and prices fetched from J-Quants" },
+    { "ja": "画面の設定（テーマ、ウィジェットの表示と並び順）と、初回案内の進み具合", "en": "Display settings (theme, widget visibility and order) and your progress through the first-run guide" }
+  ],
+  "dataDeletion": {
+    "ja": "API キーは設定画面から削除できます。このとき、一時保存した銘柄一覧と株価も消えます（保有銘柄は残ります）。",
+    "en": "You can delete the API key in the settings screen. This also clears the temporary copy of the stock list and prices (your holdings stay)."
+  },
+  "permissions": [
+    { "name": "storage", "why": { "ja": "上記の情報をブラウザ内に保存するため", "en": "To store the information above in your browser" } },
+    { "name": "sidePanel", "why": { "ja": "ダッシュボードをサイドパネルに表示するため", "en": "To show the dashboard in the side panel" } },
+    { "name": "https://api.jquants.com/*", "why": { "ja": "あなたの API キーで銘柄情報と株価を取得するため", "en": "To fetch stock information and prices with your own API key" } }
+  ],
+  "thirdParties": [
+    {
+      "name": "J-Quants",
+      "url": "https://jpx-jquants.com/",
+      "note": { "ja": "J-Quants とのやり取りは、あなた自身の契約に基づき、J-Quants の規約とプライバシーポリシーに従います。", "en": "Communication with J-Quants is based on your own contract and is governed by J-Quants' terms and privacy policy." }
+    }
+  ],
+  "terms": {
+    "effective": "2026-12-25",
+    "updated": "2026-12-25",
+    "sections": [
+      {
+        "title": { "ja": "データの取得方式", "en": "How data is obtained" },
+        "items": [
+          { "ja": "本拡張機能は、利用者が各自で J-Quants API を契約し、自分の API キーでデータを取得する方式です。", "en": "Each user signs up for the J-Quants API on their own, and the extension fetches data with the user's own API key." },
+          { "ja": "J-Quants の利用には、ご自身の登録と契約が必要です。J-Quants の利用規約と、利用目的・ライセンスの定めに従ってください。", "en": "Using J-Quants requires your own registration and contract. Follow J-Quants' terms and its rules on purpose of use and licensing." },
+          { "ja": "本拡張機能は個人の開発者が提供するもので、J-Quants が提供するサービスではありません。", "en": "The extension is provided by an individual developer and is not a J-Quants service." },
+          { "ja": "取得した株価データを、第三者が見られる形で公開しないでください。", "en": "Do not publish the price data you obtain where third parties can see it." }
+        ]
+      },
+      {
+        "title": { "ja": "ベータ版と無償提供", "en": "Beta and free of charge" },
+        "items": [
+          { "ja": "本拡張機能はベータ版で、無償で提供します。", "en": "The extension is a beta release provided free of charge." },
+          { "ja": "機能や表示は、予告なく変更、中断、終了することがあります。", "en": "Features and screens may change, be suspended or be discontinued without notice." }
+        ]
+      },
+      {
+        "title": { "ja": "免責", "en": "Disclaimer" },
+        "items": [
+          { "ja": "本拡張機能は投資助言ではありません。投資の判断はご自身の責任で行ってください。", "en": "The extension is not investment advice. You are responsible for your own investment decisions." },
+          { "ja": "表示される株価は遅延や誤りを含むことがあります。評価額と評価損益は、株価と入力値から計算した参考値です。", "en": "Prices may be delayed or contain errors. Valuations and unrealized profit and loss are reference figures calculated from prices and your input." },
+          { "ja": "本拡張機能を利用したこと、または利用できなかったことによる損害について、開発者は責任を負いません。", "en": "The developer is not liable for damage arising from using, or being unable to use, the extension." }
+        ]
+      },
+      {
+        "title": { "ja": "禁止事項", "en": "Prohibited use" },
+        "items": [
+          { "ja": "法令や公序良俗に反する利用、本拡張機能の運営を妨げる行為、J-Quants の規約に反する利用を禁止します。", "en": "You may not use the extension in ways that violate laws or public order, interfere with its operation, or breach J-Quants' terms." }
+        ]
+      },
+      {
+        "title": { "ja": "規約の変更", "en": "Changes" },
+        "items": [
+          { "ja": "本規約を変更する場合は、このページを更新します。変更後に利用した場合は、変更に同意したものとみなします。", "en": "If these terms change, this page will be updated. Continued use after a change means you accept it." }
+        ]
+      }
+    ]
+  },
+  "policy": { "effective": "2026-12-25", "updated": "2026-12-25" }
+}
